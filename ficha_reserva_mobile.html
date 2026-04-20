@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ficha de Reserva — Sky Garden Residence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .hero { background: #0f172a; padding: 28px 20px 0; text-align: center; }
+  .hero-title { color: #fff; font-size: 21px; font-weight: 700; }
+  .hero-sub { background: #1d4ed8; color: #bfdbfe; font-size: 12px; padding: 7px 20px; margin-top: 14px; text-align: center; }
+
+  .section {
+    background: #fff;
+    margin: 12px 12px 0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 13px 16px 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .section-icon { font-size: 15px; }
+  .section-title { font-size: 12px; font-weight: 700; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.05em; }
+  .section-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-label { font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; }
+  .field-input {
+    width: 100%; border: 1px solid #cbd5e1; border-radius: 9px;
+    padding: 11px 13px; font-size: 15px; background: #f8fafc;
+    color: #1e293b; font-family: inherit; outline: none; -webkit-appearance: none;
+  }
+  .field-input:focus { border-color: #1d4ed8; background: #eff6ff; }
+  .field-select {
+    width: 100%; border: 1px solid #cbd5e1; border-radius: 9px;
+    padding: 11px 13px; font-size: 15px; background: #f8fafc;
+    color: #1e293b; font-family: inherit; outline: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .field-select:focus { border-color: #1d4ed8; background-color: #eff6ff; }
+
+  .apt-highlight {
+    background: #eff6ff; border: 1.5px solid #1d4ed8; border-radius: 10px;
+    padding: 14px; text-align: center;
+  }
+  .apt-label { font-size: 9px; font-weight: 700; color: #64748b; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .apt-input {
+    width: 100%; border: none; background: transparent;
+    font-size: 28px; font-weight: 700; color: #1d4ed8;
+    text-align: center; font-family: inherit; outline: none;
+    letter-spacing: 3px;
+  }
+  .apt-input::placeholder { color: #93c5fd; font-weight: 400; font-size: 20px; letter-spacing: 1px; }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .car-card {
+    background: #f8fafc; border: 1px solid #e2e8f0;
+    border-radius: 10px; padding: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .car-card-title {
+    font-size: 11px; font-weight: 700; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .car-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #1d4ed8; color: #fff;
+    font-size: 11px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .placa-input {
+    width: 100%; border: 1.5px solid #1d4ed8; border-radius: 9px;
+    padding: 10px 13px; font-size: 18px; font-weight: 700;
+    background: #eff6ff; color: #1d4ed8;
+    text-align: center; letter-spacing: 3px; text-transform: uppercase;
+    font-family: inherit; outline: none; -webkit-appearance: none;
+  }
+  .placa-input::placeholder { color: #93c5fd; font-weight: 400; font-size: 14px; letter-spacing: 1px; }
+  .placa-input:focus { background: #dbeafe; }
+
+  .add-car-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 11px;
+    background: transparent; border: 1.5px dashed #cbd5e1;
+    border-radius: 10px; color: #64748b; font-size: 14px;
+    font-family: inherit; cursor: pointer;
+    transition: all 0.15s; -webkit-tap-highlight-color: transparent;
+  }
+  .add-car-btn:active { background: #f1f5f9; }
+
+  .submit-btn {
+    display: block; width: calc(100% - 24px); margin: 12px;
+    padding: 15px; background: #1d4ed8; color: #fff;
+    border: none; border-radius: 12px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    -webkit-tap-highlight-color: transparent; transition: background 0.15s;
+  }
+  .submit-btn:active { background: #1e40af; }
+
+  .footer {
+    background: #0f172a; color: #fff; text-align: center;
+    padding: 18px 16px; margin: 12px; border-radius: 14px;
+    font-size: 13px; line-height: 1.7;
+  }
+  .footer strong { display: block; margin-top: 3px; }
+
+  .success-msg {
+    display: none; background: #f0fdf4; border: 1px solid #16a34a;
+    border-radius: 10px; padding: 14px 16px; margin: 0 12px;
+    font-size: 13.5px; color: #15803d; text-align: center; line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hero">
+  <div class="hero-title">Sky Garden Residence</div>
+</div>
+<div class="hero-sub">Ficha de Reserva — Cadastro do Hóspede</div>
+
+<!-- APARTAMENTO -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🏠</span>
+    <span class="section-title">Apartamento</span>
+  </div>
+  <div class="section-body">
+    <div class="apt-highlight">
+      <div class="apt-label">Número do apartamento</div>
+      <input class="apt-input" type="number" placeholder="Ex: 703" id="apt-num" inputmode="numeric"/>
+    </div>
+  </div>
+</div>
+
+<!-- DADOS DO HÓSPEDE -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">👤</span>
+    <span class="section-title">Dados do Hóspede Principal</span>
+  </div>
+  <div class="section-body">
+    <div class="field-group">
+      <div class="field-label">Nome completo</div>
+      <input class="field-input" type="text" placeholder="Nome completo" autocomplete="name"/>
+    </div>
+    <div class="field-group">
+      <div class="field-label">CPF</div>
+      <input class="field-input" type="text" placeholder="000.000.000-00" id="cpf-input" inputmode="numeric" maxlength="14"/>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Quantidade de pessoas</div>
+      <select class="field-select">
+        <option value="">Selecione...</option>
+        <option>1 pessoa</option>
+        <option>2 pessoas</option>
+        <option>3 pessoas</option>
+        <option>4 pessoas</option>
+        <option>5 pessoas</option>
+        <option>6 pessoas</option>
+        <option>7 pessoas</option>
+        <option>8 pessoas</option>
+        <option>Mais de 8 pessoas</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- CHECK-IN / CHECK-OUT -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">⏰</span>
+    <span class="section-title">Período da Estadia</span>
+  </div>
+  <div class="section-body">
+    <div class="row-2">
+      <div class="field-group">
+        <div class="field-label">Check-in</div>
+        <input class="field-input" type="date" id="checkin"/>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Check-out</div>
+        <input class="field-input" type="date" id="checkout"/>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VEÍCULOS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🚗</span>
+    <span class="section-title">Veículos</span>
+  </div>
+  <div class="section-body" id="carros-container">
+
+    <div class="car-card" id="carro-1">
+      <div class="car-card-title">
+        <div class="car-num">1</div>
+        Veículo 1
+      </div>
+      <div class="field-group">
+        <div class="field-label">Placa</div>
+        <input class="placa-input" type="text" placeholder="ABC-1D23" maxlength="8"/>
+      </div>
+      <div class="row-2">
+        <div class="field-group">
+          <div class="field-label">Modelo</div>
+          <input class="field-input" type="text" placeholder="Ex: HB20"/>
+        </div>
+        <div class="field-group">
+          <div class="field-label">Cor</div>
+          <input class="field-input" type="text" placeholder="Ex: Prata"/>
+        </div>
+      </div>
+    </div>
+
+    <button class="add-car-btn" id="add-car-btn" onclick="addCarro()">
+      + Adicionar outro veículo
+    </button>
+
+  </div>
+</div>
+
+<!-- BOTÃO ENVIAR -->
+<button class="submit-btn" onclick="enviar()">Enviar ficha ✓</button>
+
+<div class="success-msg" id="success-msg">
+  ✅ Ficha enviada com sucesso!<br>
+  Em breve a equipe Your Host entrará em contato para confirmar sua reserva.<br><br>
+  <strong>WhatsApp: (27) 99610-9071</strong>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Sky Garden Residence — Rodovia do Sol, 2031
+  <strong>Equipe Your Host</strong>
+</div>
+
+<script>
+  var carroCount = 1;
+
+  document.getElementById('checkin').valueAsDate = new Date();
+
+  var checkout = new Date();
+  checkout.setDate(checkout.getDate() + 1);
+  document.getElementById('checkout').valueAsDate = checkout;
+
+  document.getElementById('checkin').addEventListener('change', function() {
+    var ci = new Date(this.value + 'T00:00:00');
+    var co = new Date(ci);
+    co.setDate(co.getDate() + 1);
+    document.getElementById('checkout').min = this.value;
+    if (document.getElementById('checkout').value <= this.value) {
+      document.getElementById('checkout').valueAsDate = co;
+    }
+  });
+
+  document.getElementById('cpf-input').addEventListener('input', function() {
+    var v = this.value.replace(/\D/g, '');
+    if (v.length <= 11) {
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    }
+    this.value = v;
+  });
+
+  document.querySelectorAll('.placa-input').forEach(function(el) {
+    el.addEventListener('input', function() { this.value = this.value.toUpperCase(); });
+  });
+
+  function addCarro() {
+    if (carroCount >= 4) {
+      alert('Máximo de 4 veículos permitido.');
+      return;
+    }
+    carroCount++;
+    var container = document.getElementById('carros-container');
+    var btn = document.getElementById('add-car-btn');
+
+    var card = document.createElement('div');
+    card.className = 'car-card';
+    card.id = 'carro-' + carroCount;
+    card.innerHTML =
+      '<div class="car-card-title">' +
+        '<div class="car-num">' + carroCount + '</div>' +
+        'Veículo ' + carroCount +
+        '<button onclick="removeCarro(' + carroCount + ')" style="margin-left:auto;background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;padding:0;">✕</button>' +
+      '</div>' +
+      '<div class="field-group">' +
+        '<div class="field-label">Placa</div>' +
+        '<input class="placa-input" type="text" placeholder="ABC-1D23" maxlength="8" oninput="this.value=this.value.toUpperCase()"/>' +
+      '</div>' +
+      '<div class="row-2">' +
+        '<div class="field-group"><div class="field-label">Modelo</div><input class="field-input" type="text" placeholder="Ex: HB20"/></div>' +
+        '<div class="field-group"><div class="field-label">Cor</div><input class="field-input" type="text" placeholder="Ex: Prata"/></div>' +
+      '</div>';
+
+    container.insertBefore(card, btn);
+
+    if (carroCount >= 4) btn.style.display = 'none';
+  }
+
+  function removeCarro(num) {
+    var card = document.getElementById('carro-' + num);
+    if (card) card.remove();
+    carroCount--;
+    document.getElementById('add-car-btn').style.display = 'flex';
+  }
+
+  function enviar() {
+    var apt = document.getElementById('apt-num').value;
+    if (!apt) { alert('Por favor, informe o número do apartamento.'); return; }
+    document.getElementById('success-msg').style.display = 'block';
+    document.querySelector('.submit-btn').style.display = 'none';
+    document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
